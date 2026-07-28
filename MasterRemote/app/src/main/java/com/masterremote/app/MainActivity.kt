@@ -92,7 +92,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private suspend fun bruteForceAcOffSuspend() {
-        val allAcCodes = AcCodeDatabase.ALL_CODES
+        val allAcCodes = AcCodeDatabase.loadAll(this)
         for ((index, code) in allAcCodes.withIndex()) {
             statusText.text = "Trying ${code.label} (${index + 1}/${allAcCodes.size})..."
             transmitRaw(code.pattern)
